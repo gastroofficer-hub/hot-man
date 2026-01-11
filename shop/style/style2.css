@@ -1,0 +1,405 @@
+body {
+    background: #1e1e1f;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ANIMOVANÉ POZADÍ – POLICIE, ARMÁDA, IZS */
+.background-animated-izs {
+    position: fixed;
+    z-index: 1;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    background: #232324;
+}
+.background-animated-izs::before {
+    content: "";
+    position: absolute;
+    right: 0; top: 0;
+    width: 60vw;
+    height: 100vh;
+    background: radial-gradient(circle at 85% 50%, #2480d5cc 0 31%, #232324 90%);
+    opacity: 0.18;
+    animation: policeLightMove 0.8s cubic-bezier(.47,.55,.42,1.05) infinite;
+}
+@keyframes policeLightMove {
+    0%,100% { opacity:0.08; filter:blur(0px);}
+    20% { opacity:.24; filter:blur(3px);}
+    40% { opacity:.10; filter:blur(1px);}
+    60% { opacity:.28; filter:blur(0px);}
+    80% { opacity:.15; filter:blur(2px);}
+}
+.background-animated-izs::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 38vw;
+    height: 100vh;
+    background: radial-gradient(circle at 0% 60%, #d91c1d99 0 30%, #ff5858cc 35%, #232324 100%);
+    opacity: .13;
+    animation: redBeaconAnim 1s cubic-bezier(.49,.56,.44,1.27) infinite;
+}
+@keyframes redBeaconAnim {
+    0%,100% { opacity:0.09; filter:blur(0px);}
+    25% { opacity:.19; filter:blur(4px);}
+    50% { opacity:.11; filter:blur(2px);}
+    60% { opacity:.29; filter:blur(1px);}
+    80% { opacity:.15; filter:blur(0px);}
+}
+.background-animated-izs .army-strip-top {
+    position: absolute;
+    left: -10vw;
+    top: -24px;
+    width: 120vw;
+    height: 185px;
+    background: repeating-linear-gradient(135deg, #7d875b 0 24px, #495d2b 24px 44px, #232324 44px 68px, #7d875b 68px 92px);
+    opacity: 0.12;
+    filter: blur(12px);
+    animation: armyMaskAnim 13s linear infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+.background-animated-izs .army-strip-bottom {
+    position: absolute;
+    left: -10vw;
+    bottom: -24px;
+    width: 120vw;
+    height: 185px;
+    background: repeating-linear-gradient(135deg, #7d875b 0 24px, #495d2b 24px 44px, #232324 44px 68px, #7d875b 68px 92px);
+    opacity: 0.14;
+    filter: blur(15px);
+    animation: armyMaskAnim 9s linear infinite reverse;
+    z-index: 2;
+    pointer-events: none;
+}
+@keyframes armyMaskAnim {
+    0% { background-position: 0 0;}
+    100% { background-position: 100px 0;}
+}
+
+/* PÁSKY POLICIE ČR */
+.police-tape {
+    position: fixed;
+    z-index: 7;
+    width: 360px;
+    height: 42px;
+    box-shadow: 0px 9px 42px -12px #23232490, 0 0 9px 2px #d91c1d44;
+    border: 3px solid #222624;
+    font-family: 'Arial Black', Arial, Impact, sans-serif;
+    font-size: 1.23em;
+    font-weight: bold;
+    text-transform: uppercase;
+    user-select: none;
+    pointer-events: none;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    opacity: 0.93;
+    background: linear-gradient(90deg, #fff 56%, #ce1d2e 56%);
+}
+.police-tape .blue {
+    background: #fff;
+    color: #143d82;
+    flex: 0 0 56%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px 0 18px;
+    font-weight: bold;
+    text-shadow: 0 0 6px #d0dcee;
+    letter-spacing: 0.04em;
+}
+.police-tape .red {
+    background: #ce1d2e;
+    color: #fff;
+    flex: 1 0 44%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px 0 14px;
+    font-weight: bold;
+    text-shadow: 1px 0px 4px #64141677;
+    letter-spacing: 0.06em;
+}
+.tape-left.tape-c { left: -54px; top: 32px; transform: rotate(-16deg);}
+.tape-left.tape-d { left: -42px; top: 145px; transform: rotate(-4deg);}
+.tape-left.tape-f { left: -65px; top: 320px; transform: rotate(-10deg);}
+.tape-left.tape-g { left: -48px; top: 440px; transform: rotate(-7deg);}
+.tape-right.tape-a { right: -46px; top: 78px; transform: rotate(10deg);}
+.tape-right.tape-b { right: -59px; top: 169px; transform: rotate(6deg);}
+.tape-right.tape-e { right: -52px; top: 320px; transform: rotate(0deg);}
+.tape-right.tape-h { right: -39px; top: 464px; transform: rotate(-8deg);}
+
+/* HLAVNÍ OBSAH NAD POZADÍM */
+.checkout-wrapper, .checkout-form, .checkout-right {
+    position: relative;
+    z-index: 3;
+}
+
+/* ... Zbytek stylů checkoutu ... */
+.checkout-wrapper {
+    display: flex;
+    gap: 40px;
+    max-width: 980px;
+    margin: 54px auto 0 auto;
+}
+.checkout-form {
+    flex: 1.5;
+    background: #232324;
+    border-radius: 18px;
+    box-shadow: 0 4px 26px rgba(0,0,0,0.18), 0 0 1px #363629;
+    padding: 38px 35px 30px 32px;
+    min-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.form-header {
+    font-size: 1.45em;
+    color: #fcdb7a;
+    font-weight: bold;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap:12px;
+}
+.form-header .icon {
+    font-size: 1.18em;
+    margin-right:2px;
+    filter: brightness(1.2) drop-shadow(0 0 3px #fcdb7a80);
+}
+.checkout-row {
+    width: 100%;
+    margin-bottom: 12px;
+}
+.checkout-row label {
+    color: #e3cb7a;
+    font-size: 1.05em;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: block;
+    letter-spacing: 1px;
+}
+.checkout-row input, .checkout-row select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #38382f;
+    background: #242425;
+    color: #fff;
+    font-size: 1.07em;
+    margin-bottom: 3px;
+    transition: border 0.16s, box-shadow 0.12s;
+}
+.checkout-row input:focus, .checkout-row select:focus {
+    border: 1.7px solid #d6b860;
+    box-shadow: 0 2px 12px #fcdb7a33;
+    outline: none;
+}
+.checkout-options {
+    margin: 20px 0 0 0;
+    display: flex;
+    align-items: center;
+}
+.checkout-options label {
+    font-weight: bold;
+    color: #e3cb7a;
+    margin-right: 11px;
+}
+.checkout-options select {
+    font-size: 1.08em;
+    padding: 7px 17px;
+    background: #232324;
+    color: #fff;
+    border-radius: 7px;
+    border: 1px solid #444;
+}
+.btn-pay-main {
+    display: block;
+    width: 100%;
+    margin: 36px 0 0 0;
+    padding: 16px 0;
+    font-size: 1.16em;
+    font-weight: bold;
+    background: linear-gradient(90deg, #667d3e 0%, #3c4d1f 100%);
+    color: #fee;
+    border: none;
+    border-radius: 11px;
+    text-align: center;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 11px rgba(30,80,16,0.09);
+    cursor: pointer;
+    transition: background 0.17s;
+}
+.btn-pay-main:hover {
+    background: linear-gradient(90deg, #9ebc66 0%, #485a25 100%);
+    color: #fff;
+    box-shadow: 0 2px 18px #fcdb7a22;
+}
+.checkout-order-success {
+    color: #73c291;
+    font-size: 1.17em;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 22px;
+}
+.checkout-right {
+    flex: 1;
+    background: #252523;
+    border-radius: 16px;
+    box-shadow: 0 0 18px rgba(0,0,0,0.16), 0 0 1px #373723;
+    padding: 32px 33px 33px 28px;
+    min-width: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-left: 2.5px solid #353522;
+}
+.košík-panel-title {
+    color: #fcdb7a;
+    font-weight: bold;
+    font-size: 1.16em;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display:flex;
+    align-items: center;
+    gap:8px;
+}
+.košík-panel-title .icon {
+    font-size: 1.36em;
+    margin-right: 4px;
+    color:#fcdb7a;
+    filter: drop-shadow(0 0 3px #fcdb7a70);
+}
+.cart-list-2 {
+    list-style: none;
+    margin: 0 0 13px 0;
+    padding: 0;
+}
+.cart-list-2 li {
+    border-bottom: 1px solid #494949;
+    padding: 13px 0 6px 0;
+    font-size: 1.07em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    min-height:36px;
+}
+.cart-list-2 span.name {
+    flex:2;
+    color:#e3cb7a;
+    font-weight: 500;
+}
+.cart-list-2 .qty {
+    color: #fee;
+    background: #3b3c31;
+    border-radius: 7px;
+    padding: 2px 11px;
+    margin: 0 11px;
+    font-size: 1em;
+    font-weight: bold;
+}
+.cart-list-2 .price {
+    color: #90c995;
+    font-weight: bold;
+    font-size: 1.03em;
+    letter-spacing: 1px;
+    min-width: 62px;
+    text-align: right;
+}
+.cart-summary {
+    margin: 16px 0 7px 0;
+    font-size: 1em;
+}
+.cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #d8c990;
+    font-size: 1.01em;
+}
+.cart-summary-row .label {
+    font-weight: 500;
+}
+.cart-summary-row .value {
+    font-weight: bold;
+    color: #fee;
+}
+.cart-summary-row.total {
+    font-size: 1.19em;
+    font-weight: bold;
+    color: #ffca55;
+    border-top: 2px solid #393427;
+    padding-top: 9px;
+}
+.cart-empty {
+    color: #7d7975;
+    text-align: center;
+    font-size: 1.05em;
+    margin-top:18px;
+    font-style: italic;
+}
+.cz-tape {
+    position: fixed;
+    left: -60px;
+    width: 110vw;
+    height: 42px;
+    font-family: 'Arial Black', Arial, Impact, sans-serif;
+    font-size: 1.19em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    border: 2px solid #a31416;
+    box-shadow: 0 9px 24px #23232433, 0 0 8px #ce1d2e55;
+    background: #fff;
+    opacity: .97;
+    z-index: 8;
+    pointer-events: none;
+}
+
+.cz-tape span {
+    padding: 0 25px;
+    background: #fff;
+    color: #222;
+    letter-spacing: .07em;
+    font-family: 'Arial Black', Arial, Impact, sans-serif;
+}
+
+.cz-tape .danger {
+    background: #ce1d2e;
+    color: #fff;
+    text-shadow: 1px 1px #641416bb;
+    padding: 0 34px;
+    font-family: 'Arial Black', Arial, Impact, sans-serif;
+    letter-spacing: .08em;
+}
+/* NEPRAVIDELNÉ ÚHLY A POZICE PRO PLNÉ ROZTAŽENÍ DOLE */
+.tape-full1  { top: 0px;   transform: rotate(-2deg);}
+.tape-full2  { top: 48px;  transform: rotate(-5deg);}
+.tape-full3  { top: 97px;  transform: rotate(-9deg);}
+.tape-full4  { top: 146px; transform: rotate(-12deg);}
+.tape-full5  { top: 195px; transform: rotate(-4deg);}
+.tape-full6  { top: 244px; transform: rotate(8deg);}
+.tape-full7  { top: 293px; transform: rotate(-11deg);}
+.tape-full8  { top: 342px; transform: rotate(15deg);}
+.tape-full9  { top: 391px; transform: rotate(-7deg);}
+.tape-full10 { top: 440px; transform: rotate(5deg);}
+.tape-full11 { top: 489px; transform: rotate(-13deg);}
+.tape-full12 { top: 538px; transform: rotate(10deg);}
+.tape-full13 { top: 587px; transform: rotate(-2deg);}
+.tape-full14 { top: 636px; transform: rotate(-8deg);}
+.tape-full15 { top: 685px; transform: rotate(4deg);}
+.tape-full16 { top: 734px; transform: rotate(-16deg);}
+.tape-full17 { top: 783px; transform: rotate(11deg);}
+.tape-full18 { top: 832px; transform: rotate(-5deg);}
+.tape-full19 { top: 881px; transform: rotate(-11deg);}
+.tape-full20 { top: 930px; transform: rotate(13deg);}
+
+
+

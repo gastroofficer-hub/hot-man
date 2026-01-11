@@ -1,0 +1,150 @@
+html, body {
+    overflow-x: hidden !important;
+    width: 100vw;
+    max-width: 100vw;
+}
+
+.about-header {
+    background: #22272a;
+    color: #e3cb7a;
+    text-align: center;
+    padding: 46px 18px 30px 18px;
+    border-bottom: 3px solid #39413e;
+}
+.about-header .logo img {
+    height: 62px;
+}
+.about-content {
+    max-width: 800px;
+    background: #292d2f;
+    margin: 38px auto 0 auto;
+    padding: 36px 38px 38px 38px;
+    border-radius: 20px;
+    box-shadow: 0 2px 30px rgba(0,0,0,0.10);
+    color: #f8f8f8;
+}
+.about-highlight {
+    color: #e3cb7a;
+    font-weight: bold;
+}
+.section-title {
+    color: #7fbaff;
+    margin-top: 34px;
+    margin-bottom: 9px;
+    font-size: 1.35em;
+    border-left: 4px solid #e94b3c;
+    padding-left: 12px;
+    font-weight: 800;
+}
+hr {
+    border: none;
+    border-top: 1px solid #3e3f40;
+    margin: 42px 0 34px 0;
+}
+.about-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 30px;
+    align-items: center;
+    margin-top: 34px;
+}
+.about-col {
+    flex: 1 1 200px;
+}
+.about-icon {
+    font-size: 2.2em;
+    margin-right: 2px;
+    vertical-align: middle;
+}
+.about-col strong {
+    margin-left: 0.2px;
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: 1.07em;
+}
+.about-decoration {
+    position: absolute;
+    top: 50px; left: 28px;
+    opacity: 0.12;
+    z-index: 0;
+    pointer-events: none;
+}
+/* Pozadí - boky postavy */
+.about-bg-left,
+.about-bg-right {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 450px;
+    max-width: 35vw;
+    height: auto;
+    z-index: 0;
+    opacity: 0.28;
+    pointer-events: none;
+}
+.about-bg-left { left: 0; }
+.about-bg-right { right: 0; transform: translateY(-50%) scaleX(-1);}
+@media (max-width: 700px) {
+    .about-content { padding: 14px 7vw; }
+    .about-header { padding: 28px 4vw 18px 4vw; }
+    .about-row { flex-direction: column; gap: 14px; }
+    .about-bg-left, .about-bg-right { display: none; }
+}
+/* Pozadí - army pruh dole */
+.army-strip-bottom {
+    position: fixed;
+    left: 0;
+    bottom: -30px;
+    width: 100vw;
+    max-width: 100vw;
+    height: 185px;
+    background: repeating-linear-gradient(
+        135deg,
+        #7d875b 0 24px,
+        #495d2b 24px 44px,
+        #232324 44px 68px,
+        #7d875b 68px 92px
+    );
+    opacity: 0.14;
+    filter: blur(15px);
+    animation: armyMaskAnim 9s linear infinite reverse;
+    z-index: 2;
+    pointer-events: none;
+}
+.body-beacon-left,
+.body-beacon-right {
+    position: fixed;
+    top: 0;
+    width: 35vw;
+    max-width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+    mix-blend-mode: lighten;
+    transition: opacity 0.2s;
+}
+.body-beacon-left {
+    left: 0;
+    background: radial-gradient(circle at 0% 70%, #f92a2a 0 88px, #d2071f 134px, #232324 92%);
+    animation: beaconRed 1.2s cubic-bezier(.48,.78,.43,1.19) infinite;
+}
+.body-beacon-right {
+    right: 0;
+    background: radial-gradient(circle at 100% 40%, #2684fa 0 70px, #1847b6 130px, #232324 92%);
+    animation: beaconBlue 1.2s cubic-bezier(.61,.89,.49,1.22) infinite;
+}
+@keyframes beaconBlue {
+    0%, 32%, 100% { opacity: .11; filter: blur(0px);}
+    20%, 64% { opacity: .41; filter: blur(9px);}
+    37% { opacity: .22; filter: blur(4px);}
+    54% { opacity: .35; filter: blur(1px);}
+    84% { opacity: .13; filter: blur(3px);}
+}
+@keyframes beaconRed {
+    0%, 39%, 100% { opacity: .14; filter: blur(0px);}
+    25%, 64% { opacity: .46; filter: blur(10px);}
+    41% { opacity: .28; filter: blur(5px);}
+    63% { opacity: .34; filter: blur(2px);}
+    85% { opacity: .18; filter: blur(4px);}
+}
